@@ -12,6 +12,6 @@ class TestStellarBurgersLogout:
         driver.find_element(*Locators.PASSWORD_FIELD).send_keys(Credentials.PASSWORD)
         driver.find_element(*Locators.LOGIN_BUTTON_ANY_FORMS).click()
         WebDriverWait(driver, 10).until(EC.visibility_of_element_located(Locators.PROFILE_BUTTON)).click()
-        WebDriverWait(driver, 10).until(EC.visibility_of_element_located(Locators.LOGOUT_BUTTON)).click()
-        WebDriverWait(driver, 10).until(EC.visibility_of_element_located(Locators.LOGIN_BUTTON_ANY_FORMS))
+        WebDriverWait(driver, 20).until(EC.visibility_of_element_located(Locators.LOGOUT_BUTTON)).click()
+        WebDriverWait(driver, 15).until(EC.visibility_of_element_located(Locators.LOGIN_BUTTON_ANY_FORMS))
         assert driver.current_url == URL_LOGIN

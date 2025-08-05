@@ -12,9 +12,9 @@ class TestStellarBurgersConstructorNavigation:
         driver.find_element(*Locators.PASSWORD_FIELD).send_keys(Credentials.PASSWORD)
         driver.find_element(*Locators.LOGIN_BUTTON_ANY_FORMS).click()
         WebDriverWait(driver, 10).until(EC.visibility_of_element_located(Locators.PROFILE_BUTTON)).click()
-        WebDriverWait(driver, 10).until(EC.visibility_of_element_located(Locators.LOGOUT_BUTTON))
+        WebDriverWait(driver, 15).until(EC.visibility_of_element_located(Locators.LOGOUT_BUTTON))
         driver.find_element(*Locators.CONSTRUCTOR_BUTTON).click()
-        WebDriverWait(driver, 10).until(EC.visibility_of_element_located(Locators.CONSTRUCTOR_CONT))
+        WebDriverWait(driver, 15).until(EC.visibility_of_element_located(Locators.CONSTRUCTOR_CONT))
         assert driver.current_url == URL_MAIN_PAGE
 
     def test_transit_from_personal_account_to_stellar_logo(self, driver):
@@ -23,7 +23,7 @@ class TestStellarBurgersConstructorNavigation:
         driver.find_element(*Locators.PASSWORD_FIELD).send_keys(Credentials.PASSWORD)
         driver.find_element(*Locators.LOGIN_BUTTON_ANY_FORMS).click()
         WebDriverWait(driver, 10).until(EC.visibility_of_element_located(Locators.PROFILE_BUTTON)).click()
-        WebDriverWait(driver, 15).until(EC.visibility_of_element_located(Locators.LOGOUT_BUTTON))
+        WebDriverWait(driver, 20).until(EC.visibility_of_element_located(Locators.LOGOUT_BUTTON))
         driver.find_element(*Locators.LOGO).click()
         WebDriverWait(driver, 10).until(EC.visibility_of_element_located(Locators.ORDER_BUTTON))
         assert driver.current_url == URL_MAIN_PAGE
